@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>生成新闻类别图片</title>
+</head>
+<body>
+    <h1>图片生成完成后，右键保存到 images 文件夹</h1>
+    <div id="container"></div>
+
+    <script>
+        const categories = [
+            { name: 'tech', label: '科技', colors: ['#667eea', '#764ba2'] },
+            { name: 'society', label: '社会', colors: ['#f093fb', '#f5576c'] },
+            { name: 'science', label: '科学', colors: ['#4facfe', '#00f2fe'] },
+            { name: 'economy', label: '经济', colors: ['#43e97b', '#38f9d7'] },
+            { name: 'animal', label: '动物', colors: ['#fa709a', '#fee140'] },
+            { name: 'health', label: '健康', colors: ['#30cfd0', '#330867'] },
+            { name: 'mystery', label: '神秘', colors: ['#a8edea', '#fed6e3'] },
+            { name: 'entertainment', label: '娱乐', colors: ['#ff9a9e', '#fecfef'] },
+            { name: 'history', label: '历史', colors: ['#ffecd2', '#fcb69f'] },
+            { name: 'nature', label: '自然', colors: ['#08aeea', '#2af598'] },
+            { name: 'achievement', label: '成就', colors: ['#ffd89b', '#19547b'] },
+            { name: 'food', label: '美食', colors: ['#f6d365', '#fda085'] },
+            { name: 'work', label: '工作', colors: ['#a1c4fd', '#c2e9fb'] },
+            { name: 'festival', label: '节日', colors: ['#fbc2eb', '#a6c1ee'] },
+            { name: 'weather', label: '天气', colors: ['#84fab0', '#8fd3f4'] }
+        ];
+
+        const container = document.getElementById('container');
+
+        categories.forEach(cat => {
+            // 为每个类别生成3张不同风格的图片
+            for (let i = 1; i <= 3; i++) {
+                const canvas = document.createElement('canvas');
+                canvas.width = 400;
+                canvas.height = 300;
+                const ctx = canvas.getContext('2d');
+
+                // 渐变背景
+                const gradient = ctx.createLinearGradient(0, 0, 400, 300);
+                gradient.addColorStop(0, cat.colors[0]);
+                gradient.addColorStop(1, cat.colors[1]);
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 400, 300);
+
+                // 添加图案
+                ctx.globalAlpha = 0.1;
+                ctx.fillStyle = '#fff';
+                for (let j = 0; j < 20; j++) {
+                    const x = Math.random() * 400;
+                    const y = Math.random() * 300;
+                    const size = Math.random() * 50 + 10;
+                    ctx.beginPath();
+                    ctx.arc(x, y, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+
+                // 添加文字
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.font = 'bold 48px Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(cat.label, 200, 150);
+
+                // 添加编号
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.font = 'bold 24px Arial';
+                ctx.fillText(`#${i}`, 200, 200);
+
+                const div = document.createElement('div');
+                div.style.margin = '20px';
+                div.style.display = 'inline-block';
+
+                const title = document.createElement('p');
+                title.textContent = `${cat.name}-${i}.jpg`;
+                title.style.textAlign = 'center';
+                title.style.fontWeight = 'bold';
+
+                div.appendChild(title);
+                div.appendChild(canvas);
+                container.appendChild(div);
+            }
+        });
+
+        // 自动下载所有图片
+        setTimeout(() => {
+            const canvases = document.querySelectorAll('canvas');
+            categories.forEach((cat, catIndex) => {
+                for (let i = 1; i <= 3; i++) {
+                    const canvas = canvases[catIndex * 3 + i - 1];
+                    canvas.toBlob(blob => {
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `${cat.name}-${i}.jpg`;
+                        a.click();
+                        URL.revokeObjectURL(url);
+                    }, 'image/jpeg', 0.95);
+                }
+            });
+            alert('图片生成完成！请查看下载文件夹，将所有图片移动到 absurd-newspaper/images 文件夹中。');
+        }, 1000);
+    </script>
+</body>
+</html>
