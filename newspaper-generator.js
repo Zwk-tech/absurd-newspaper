@@ -384,9 +384,18 @@ function generateStats() {
 }
 
 // 生成新闻文章
-function generateArticle(isMain = false) {
+function generateArticle(isMain = false, usedCategories = new Set()) {
+    // 过滤出未使用过的类别的模板
+    const availableTemplates = headlineTemplates.filter(template => !usedCategories.has(template.category));
+
+    // 如果所有类别都用过了，则重置可用模板列表（理论上不会发生，因为我们的类别数量大于新闻数量）
+    const templates = availableTemplates.length > 0 ? availableTemplates : headlineTemplates;
+
     // 随机选择一个新闻模板
-    const newsTemplate = randomChoice(headlineTemplates);
+    const newsTemplate = randomChoice(templates);
+
+    // 记录已使用的类别
+    usedCategories.add(newsTemplate.category);
 
     // 使用记录模式填充标题，获取填充的值
     const titleResult = fillTemplate(newsTemplate.template, true);
@@ -444,8 +453,11 @@ function generateNewspaper() {
     const newsGrid = document.getElementById('newsGrid');
     newsGrid.innerHTML = '';
 
+    // 创建已使用类别的集合，用于去重
+    const usedCategories = new Set();
+
     // 生成1篇主新闻
-    const mainArticle = generateArticle(true);
+    const mainArticle = generateArticle(true, usedCategories);
     const mainNewsHTML = `
         <div class="news-article main-news">
             <h2 class="news-title">${mainArticle.title}</h2>
@@ -461,7 +473,7 @@ function generateNewspaper() {
 
     // 生成4篇次要新闻（确保最后一行是偶数个，避免留白）
     for (let i = 0; i < 4; i++) {
-        const article = generateArticle(false);
+        const article = generateArticle(false, usedCategories);
         const newsHTML = `
             <div class="news-article">
                 <h2 class="news-title">${article.title}</h2>
