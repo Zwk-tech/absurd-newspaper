@@ -56,16 +56,16 @@ const database = {
     // 商品类
     item: ['空气', '方便面', '矿泉水', '白菜', '卫生纸', 'WiFi密码', '停车位', '奶茶'],
     price: ['999', '10000', '0.01', '888', '66666', '9.9', '1314', '520'],
-    response: ['囤货', '庆祝', '表示理解', '连夜排队', '转行', '移民', '开party', '集体抗议'],
+    response: ['囤货', '抢购', '表示理解', '连夜排队', '拒绝购买', '疯狂吐槽', '集体抗议', '改买替代品'],
 
     // 动物类
     animal: ['猫咪大军', '一群鸽子', '流浪狗联盟', '蚂蚁军团', '野生锦鲤', '神秘物种', '变异蟑螂', '会飞的鱼'],
-    government_action: ['发放猫粮补贴', '紧急召开会议', '宣布放假三天', '派出特种部队', '请来驯兽师', '建立友好关系', '表示欢迎', '计划建立保护区'],
+    government_action: ['发放猫粮补贴', '紧急召开会议', '启动应急预案', '派出特种部队', '请来驯兽师', '建立友好关系', '表示欢迎', '计划建立保护区'],
 
     // 活动类
     activity: ['刷手机', '喝奶茶', '打游戏', '睡懒觉', '发呆', '看直播', '刷短视频', '网购'],
     benefit: ['延长寿命100年', '提升智商', '变得更帅/美', '获得超能力', '财运亨通', '桃花运爆棚', '工作效率提升', '心情变好'],
-    symptom: ['变聪明', '长高', '变帅', '财运亨通', '桃花运爆棚', '工作太顺利', '朋友太多', '睡得太香'],
+    symptom: ['过度快乐', '智商提升过猛', '魅力值爆表', '财运亨通到困扰', '桃花运爆棚难以应对', '工作太顺利感到无聊', '朋友太多记不住名字', '睡得太香错过闹钟'],
 
     // 数字类
     number: ['999', '10000', '5000', '3000', '500', '100万', '1个亿', '数十万'],
@@ -74,7 +74,7 @@ const database = {
 
     // 名人类
     celebrity: ['某知名博主', '神秘富豪', '网红大V', '流量明星', '科技大佬', '投资教父', '地产大亨', '电商巨头'],
-    fan_reaction: ['集体沉默', '泪流满面', '表示支持', '纷纷效仿', '开启疯狂模式', '守株待兔', '已经开始准备'],
+    fan_reaction: ['集体沉默', '泪流满面', '表示支持', '纷纷效仿', '疯狂点赞', '连夜应援', '刷爆热搜'],
 
     // 科技类（已废弃，改用配对数据）
     technology: ['读心术耳机', '隐形眼镜电脑', '意念控制器', '时光倒流器', '瞬移装置', '记忆编辑器', '梦境播放器', '反重力鞋'],
@@ -109,7 +109,7 @@ const database = {
     // 公司类
     company: ['某知名互联网公司', '神秘科技公司', '新兴创业公司', '本地企业', '跨国集团', '知名品牌', '黑科技公司'],
 
-    // 天气类
+    // 天气类（已废弃，改用配对数据）
     weather: ['下钞票', '下奶茶', '刮WiFi风', '降温到夏天', '升温到冬天', '七彩雨', '方形雪', '会唱歌的雷'],
     weather_suggestion: ['准备好桶', '带好网兜', '多准备杯子', '穿短袖', '穿羽绒服', '带好相机', '戴好耳机', '保持微笑'],
 
@@ -153,6 +153,18 @@ const pairedData = {
         { animal: '神秘乌鸦', skill: '写代码' },
         { animal: '变异仓鼠', skill: '开车' },
         { animal: '会飞的鱼', skill: '打王者荣耀' }
+    ],
+
+    // 天气与建议的对应关系
+    weatherPairs: [
+        { weather: '下钞票', suggestion: '准备好桶和麻袋' },
+        { weather: '下奶茶', suggestion: '多准备杯子' },
+        { weather: '刮WiFi风', suggestion: '打开手机热点' },
+        { weather: '降温到夏天', suggestion: '穿短袖' },
+        { weather: '升温到冬天', suggestion: '穿羽绒服' },
+        { weather: '七彩雨', suggestion: '带好相机' },
+        { weather: '方形雪', suggestion: '准备方形容器' },
+        { weather: '会唱歌的雷', suggestion: '戴好耳机欣赏' }
     ]
 };
 
@@ -169,6 +181,7 @@ function fillTemplate(template, recordValues = false) {
     const hasAncient = template.includes('{ancient_item}') && template.includes('{ancient_skill}');
     const hasTech = template.includes('{technology}') && template.includes('{function}');
     const hasAnimalSkill = template.includes('{animal}') && template.includes('{skill}');
+    const hasWeather = template.includes('{weather}') && template.includes('{weather_suggestion}');
 
     // 如果有配对需求，先填充配对数据
     if (hasAncient) {
@@ -190,6 +203,13 @@ function fillTemplate(template, recordValues = false) {
         filledValues['animal'] = pair.animal;
         filledValues['skill'] = pair.skill;
         template = template.replace('{animal}', pair.animal).replace('{skill}', pair.skill);
+    }
+
+    if (hasWeather) {
+        const pair = randomChoice(pairedData.weatherPairs);
+        filledValues['weather'] = pair.weather;
+        filledValues['weather_suggestion'] = pair.suggestion;
+        template = template.replace('{weather}', pair.weather).replace('{weather_suggestion}', pair.suggestion);
     }
 
     // 填充其他非配对变量
