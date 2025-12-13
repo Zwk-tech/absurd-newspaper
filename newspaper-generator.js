@@ -145,93 +145,93 @@ function generateAbsurdContent(category, titleValues, usedTemplateIndices = new 
     const contentTemplates = {
         // 科技类
         tech: [
-            "据{source}报道，这项技术的出现引发了{group}的广泛讨论。现场目击者{witness_name}激动地表示：\"{quote}\"专家{expert_name}教授认为，这一创新{reason}，并建议相关部门{suggestion}。据了解，{similar_event}也曾引起类似关注，但此次事件的影响更为深远。{professional}进一步指出：\"{insight}\"表示{additional_info}。",
-            "{organization}发言人在发布会上表示：\"{statement}\"这一表态立即在{platform}上引发{reaction}，相关话题获得了{engagement}。网友{netizen_name}评论道：\"{comment}\"随后，{authority}表示将{decision}，确保{promise}。专家{expert_name}认为，这种{frequency}的发展趋势{reason}，值得{suggestion}。",
-            "事件发生后，{authority}紧急召开专家会议进行讨论。与会人员一致认为{consensus}，并承诺{promise}。同时决定{decision}，以应对可能带来的{impact}。{witness_name}在接受采访时表示：\"{quote}\"现场{crowd}人{action}，反响热烈。{organization}表示将{timeframe}{response}，给出{result}。"
+            "据{source}报道，这项技术的出现引发了{group}的广泛讨论。现场目击者{witness_name}激动地表示：\"{quote}\" 专家{expert_name}教授认为，这一创新{reason}，并建议相关部门{suggestion}。据了解，{similar_event}也曾引起类似关注，但此次事件的影响更为深远。{professional}进一步指出：\"{insight}\"，表示{additional_info}。",
+            "{organization}发言人在发布会上表示：\"{statement}\" 这一表态立即在{platform}上引发{reaction}，相关话题获得了{engagement}。网友{netizen_name}评论道：\"{comment}\" 随后，{authority}表示将{decision}，确保{promise}。专家{expert_name}认为，这种{frequency}的发展趋势{reason}，值得{suggestion}。",
+            "事件发生后，{authority}紧急召开专家会议进行讨论。与会人员一致认为{consensus}，并承诺{promise}。同时决定{decision}，以应对可能带来的{impact}。{witness_name}在接受采访时表示：\"{quote}\" 现场{crowd}人{action}，反响热烈。{organization}表示将{timeframe}{response}，给出{result}。"
         ],
         // 社会类
         society: [
-            "据{source}透露，此事在当地引起了{group}的高度关注。居民{witness_name}表示：\"{quote}\"相关部门{response}，并表示将{timeframe}给出{result}。与此同时，{crowd}市民{action}，场面颇为壮观。{expert_name}教授分析称，这种现象{frequency}出现，{reason}，建议{suggestion}。{organization}承诺将{decision}，确保{promise}。",
-            "现场聚集了{crowd}围观群众，大家纷纷{action}。{expert_name}教授分析称，这种现象{frequency}出现，{reason}。他提醒市民{suggestion}，避免造成{consequence}。在{platform}上，相关话题获得{engagement}，引发{reaction}。{netizen_name}评论道：\"{comment}\"{authority}表示已经{response}，将{timeframe}采取进一步措施。",
-            "这一事件在{platform}上迅速发酵，获得{engagement}。{organization}紧急回应称：\"{statement}\"网友们对此{reaction}，纷纷发表自己的看法。{witness_name}在现场表示：\"{quote}\"{expert_name}认为，这体现了{consensus}，{reason}。{authority}承诺将{decision}，并{timeframe}给出{result}，确保{promise}。"
+            "据{source}透露，此事在当地引起了{group}的高度关注。居民{witness_name}表示：\"{quote}\" 相关部门{response}，并表示将{timeframe}给出{result}。与此同时，{crowd}市民{action}，场面颇为壮观。{expert_name}教授分析称，这种现象{frequency}出现，{reason}，建议{suggestion}。{organization}承诺将{decision}，确保{promise}。",
+            "现场聚集了{crowd}围观群众，大家纷纷{action}。{expert_name}教授分析称，这种现象{frequency}出现，{reason}。他提醒市民{suggestion}，避免造成{consequence}。在{platform}上，相关话题获得{engagement}，引发{reaction}。{netizen_name}评论道：\"{comment}\" {authority}表示已经{response}，将{timeframe}采取进一步措施。",
+            "这一事件在{platform}上迅速发酵，获得{engagement}。{organization}紧急回应称：\"{statement}\" 网友们对此{reaction}，纷纷发表自己的看法。{witness_name}在现场表示：\"{quote}\" {expert_name}认为，这体现了{consensus}，{reason}。{authority}承诺将{decision}，并{timeframe}给出{result}，确保{promise}。"
         ],
         // 科学类
         science: [
-            "据{source}报道，这项研究成果震惊了{group}。研究团队负责人{expert_name}教授在接受采访时表示：\"{quote}\"该发现{reason}，可能会{consensus}。{professional}补充道：\"{insight}\"并表示{additional_info}。目前，{authority}已经{response}，将{timeframe}组织更深入的研究。{platform}上相关讨论获得{engagement}，引发{reaction}。",
-            "{authority}组织专家对此进行评估，认为这一发现{frequency}出现。专业人士{professional}指出：\"{insight}\"他补充说{additional_info}。{witness_name}表示：\"{quote}\"现场{crowd}研究人员{action}。{organization}宣布将{decision}，并承诺{promise}，{timeframe}公布更多研究成果。",
-            "消息传出后，{platform}上相关讨论获得{engagement}。{organization}表示：\"{statement}\"并承诺{promise}，{timeframe}公布更多细节。{expert_name}教授认为，这一成果{reason}，体现了{consensus}。{witness_name}激动地说：\"{quote}\"{authority}决定{decision}，以推动该领域的进一步发展。"
+            "据{source}报道，这项研究成果震惊了{group}。研究团队负责人{expert_name}教授在接受采访时表示：\"{quote}\" 该发现{reason}，可能会{consensus}。{professional}补充道：\"{insight}\"，并表示{additional_info}。目前，{authority}已经{response}，将{timeframe}组织更深入的研究。{platform}上相关讨论获得{engagement}，引发{reaction}。",
+            "{authority}组织专家对此进行评估，认为这一发现{frequency}出现。专业人士{professional}指出：\"{insight}\"，他补充说{additional_info}。{witness_name}表示：\"{quote}\" 现场{crowd}研究人员{action}。{organization}宣布将{decision}，并承诺{promise}，{timeframe}公布更多研究成果。",
+            "消息传出后，{platform}上相关讨论获得{engagement}。{organization}表示：\"{statement}\" 并承诺{promise}，{timeframe}公布更多细节。{expert_name}教授认为，这一成果{reason}，体现了{consensus}。{witness_name}激动地说：\"{quote}\" {authority}决定{decision}，以推动该领域的进一步发展。"
         ],
         // 经济类
         economy: [
-            "据{source}消息，这一变化引发了{group}的密切关注。市民{witness_name}表示：\"{quote}\"现场{crowd}消费者{action}。{expert_name}分析指出，这种情况{frequency}发生，{reason}，建议{suggestion}。{organization}紧急回应称将{decision}，并{timeframe}{response}，确保市场{promise}。",
-            "{expert_name}分析认为，这种情况{frequency}发生，{reason}。他建议消费者{suggestion}，以免{consequence}。{organization}回应称将{decision}。与此同时，{platform}上相关话题获得{engagement}，引发{reaction}。{netizen_name}评论道：\"{comment}\"{authority}表示已经注意到相关情况，将采取有效措施。",
-            "该事件在{platform}上引发{reaction}，相关话题获得{engagement}。{authority}表示已经注意到相关情况，将{timeframe}{response}，并{promise}。{witness_name}在现场表示：\"{quote}\"{expert_name}分析称，这种现象{reason}，体现了{consensus}。{organization}承诺将{decision}，确保消费者权益。"
+            "据{source}消息，这一变化引发了{group}的密切关注。市民{witness_name}表示：\"{quote}\" 现场{crowd}消费者{action}。{expert_name}分析指出，这种情况{frequency}发生，{reason}，建议{suggestion}。{organization}紧急回应称将{decision}，并{timeframe}{response}，确保市场{promise}。",
+            "{expert_name}分析认为，这种情况{frequency}发生，{reason}。他建议消费者{suggestion}，以免{consequence}。{organization}回应称将{decision}。与此同时，{platform}上相关话题获得{engagement}，引发{reaction}。{netizen_name}评论道：\"{comment}\" {authority}表示已经注意到相关情况，将采取有效措施。",
+            "该事件在{platform}上引发{reaction}，相关话题获得{engagement}。{authority}表示已经注意到相关情况，将{timeframe}{response}，并{promise}。{witness_name}在现场表示：\"{quote}\" {expert_name}分析称，这种现象{reason}，体现了{consensus}。{organization}承诺将{decision}，确保消费者权益。"
         ],
         // 动物类
         animal: [
-            "据{source}报道，这一罕见现象吸引了{crowd}围观群众。目击者{witness_name}激动地说：\"{quote}\"大家纷纷{action}，场面十分热闹。{expert_name}教授表示，这种情况{frequency}发生，{reason}。{organization}回应称：\"{statement}\"并决定{decision}，确保{promise}。相关视频在{platform}上获得{engagement}。",
-            "{expert_name}教授表示，这种情况{frequency}发生，{reason}。{organization}回应称：\"{statement}\"并决定{decision}。{witness_name}描述道：\"{quote}\"现场{crowd}市民{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示将{suggestion}，并{timeframe}{response}。",
-            "相关视频在{platform}上迅速走红，获得{engagement}。网友{netizen_name}评论：\"{comment}\"{authority}表示将{suggestion}，确保{promise}。{expert_name}教授认为，这种现象{reason}，值得进一步观察。{witness_name}说：\"{quote}\"{organization}决定{decision}，并{timeframe}给出更多信息。"
+            "据{source}报道，这一罕见现象吸引了{crowd}围观群众。目击者{witness_name}激动地说：\"{quote}\" 大家纷纷{action}，场面十分热闹。{expert_name}教授表示，这种情况{frequency}发生，{reason}。{organization}回应称：\"{statement}\" 并决定{decision}，确保{promise}。相关视频在{platform}上获得{engagement}。",
+            "{expert_name}教授表示，这种情况{frequency}发生，{reason}。{organization}回应称：\"{statement}\" 并决定{decision}。{witness_name}描述道：\"{quote}\" 现场{crowd}市民{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示将{suggestion}，并{timeframe}{response}。",
+            "相关视频在{platform}上迅速走红，获得{engagement}。网友{netizen_name}评论：\"{comment}\" {authority}表示将{suggestion}，确保{promise}。{expert_name}教授认为，这种现象{reason}，值得进一步观察。{witness_name}说：\"{quote}\" {organization}决定{decision}，并{timeframe}给出更多信息。"
         ],
         // 健康类
         health: [
-            "据{source}报道，这项研究发现引起了{group}的广泛关注。{expert_name}教授指出：\"{insight}\"他建议大家{suggestion}。实践者{witness_name}分享道：\"{quote}\"表示效果显著。{organization}专家提醒，这种方法{frequency}有效，但{reason}，需要因人而异。相关话题在{platform}上获得{engagement}，引发{reaction}。",
-            "实践者{witness_name}分享了自己的体会：\"{quote}\"{organization}专家提醒，这种方法{frequency}有效，但{reason}，需要{suggestion}。{expert_name}教授认为，这一发现{consensus}，值得推广。{platform}上相关讨论获得{engagement}。{authority}表示将{decision}，并{timeframe}发布更详细的指导。",
-            "该话题在{platform}上获得{engagement}，引发{reaction}。{authority}表示将{decision}，并{timeframe}发布{result}。{expert_name}教授指出：\"{insight}\"建议{suggestion}。{witness_name}表示：\"{quote}\"{organization}承诺将{promise}，让更多人受益。"
+            "据{source}报道，这项研究发现引起了{group}的广泛关注。{expert_name}教授指出：\"{insight}\"，他建议大家{suggestion}。实践者{witness_name}分享道：\"{quote}\"，表示效果显著。{organization}专家提醒，这种方法{frequency}有效，但{reason}，需要因人而异。相关话题在{platform}上获得{engagement}，引发{reaction}。",
+            "实践者{witness_name}分享了自己的体会：\"{quote}\" {organization}专家提醒，这种方法{frequency}有效，但{reason}，需要{suggestion}。{expert_name}教授认为，这一发现{consensus}，值得推广。{platform}上相关讨论获得{engagement}。{authority}表示将{decision}，并{timeframe}发布更详细的指导。",
+            "该话题在{platform}上获得{engagement}，引发{reaction}。{authority}表示将{decision}，并{timeframe}发布{result}。{expert_name}教授指出：\"{insight}\"，建议{suggestion}。{witness_name}表示：\"{quote}\" {organization}承诺将{promise}，让更多人受益。"
         ],
         // 神秘类
         mystery: [
-            "据{source}透露，这一神秘事件让{group}困惑不已。现场{witness_name}描述道：\"{quote}\"场面令人{action}。{expert_name}教授表示，这种现象{frequency}出现，{reason}。专业人士{professional}认为：\"{insight}\"不过{additional_info}。{organization}表示已经{response}，将{timeframe}给出{result}。",
-            "{expert_name}教授表示，这种现象{frequency}出现，{reason}。专业人士{professional}认为：\"{insight}\"不过{additional_info}。{witness_name}激动地说：\"{quote}\"现场{crowd}人{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}决定{decision}，并承诺{promise}。",
-            "{organization}表示：\"{statement}\"已经{response}。相关话题在{platform}上获得{engagement}，网友们{reaction}。{witness_name}描述：\"{quote}\"{expert_name}教授认为{reason}，表示{insight}。{authority}承诺将{timeframe}给出{result}，并{decision}以查明真相。"
+            "据{source}透露，这一神秘事件让{group}困惑不已。现场{witness_name}描述道：\"{quote}\" 场面令人{action}。{expert_name}教授表示，这种现象{frequency}出现，{reason}。专业人士{professional}认为：\"{insight}\"，不过{additional_info}。{organization}表示已经{response}，将{timeframe}给出{result}。",
+            "{expert_name}教授表示，这种现象{frequency}出现，{reason}。专业人士{professional}认为：\"{insight}\"，不过{additional_info}。{witness_name}激动地说：\"{quote}\" 现场{crowd}人{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}决定{decision}，并承诺{promise}。",
+            "{organization}表示：\"{statement}\" 已经{response}。相关话题在{platform}上获得{engagement}，网友们{reaction}。{witness_name}描述：\"{quote}\" {expert_name}教授认为{reason}，表示{insight}。{authority}承诺将{timeframe}给出{result}，并{decision}以查明真相。"
         ],
         // 娱乐类
         entertainment: [
-            "据{source}爆料，这一消息引发了{group}的热议。粉丝{witness_name}激动地表示：\"{quote}\"相关话题迅速在{platform}上获得{engagement}。{netizen_name}评论道：\"{comment}\"引发{reaction}。{organization}回应称：\"{statement}\"并表示{promise}。现场{crowd}粉丝{action}，氛围热烈。{expert_name}分析认为，这一现象{reason}。",
-            "{netizen_name}评论道：\"{comment}\"引发{reaction}。{organization}回应称：\"{statement}\"并表示{promise}。{witness_name}激动地说：\"{quote}\"现场气氛十分火爆。{platform}上相关话题获得{engagement}。{expert_name}分析认为，这一现象{reason}，体现了{consensus}。{authority}表示将{decision}。",
-            "现场{crowd}粉丝{action}，场面十分火爆。{expert_name}分析认为，这一现象{reason}，体现了{consensus}。{witness_name}表示：\"{quote}\"{platform}上相关话题获得{engagement}，引发{reaction}。{organization}回应：\"{statement}\"并承诺{promise}。{authority}表示将{suggestion}，确保活动顺利进行。"
+            "据{source}爆料，这一消息引发了{group}的热议。粉丝{witness_name}激动地表示：\"{quote}\" 相关话题迅速在{platform}上获得{engagement}。{netizen_name}评论道：\"{comment}\"，引发{reaction}。{organization}回应称：\"{statement}\" 并表示{promise}。现场{crowd}粉丝{action}，氛围热烈。{expert_name}分析认为，这一现象{reason}。",
+            "{netizen_name}评论道：\"{comment}\"，引发{reaction}。{organization}回应称：\"{statement}\" 并表示{promise}。{witness_name}激动地说：\"{quote}\" 现场气氛十分火爆。{platform}上相关话题获得{engagement}。{expert_name}分析认为，这一现象{reason}，体现了{consensus}。{authority}表示将{decision}。",
+            "现场{crowd}粉丝{action}，场面十分火爆。{expert_name}分析认为，这一现象{reason}，体现了{consensus}。{witness_name}表示：\"{quote}\" {platform}上相关话题获得{engagement}，引发{reaction}。{organization}回应：\"{statement}\" 并承诺{promise}。{authority}表示将{suggestion}，确保活动顺利进行。"
         ],
         // 历史类
         history: [
-            "据{source}报道，这一考古发现震惊了{group}。考古队长{expert_name}教授表示：\"{quote}\"这证明了{insight}。专业人士{professional}分析称，这一发现{reason}，{additional_info}。{organization}表示将{decision}，并{promise}。消息在{platform}上获得{engagement}，引发{reaction}。{authority}决定{timeframe}组织更深入的研究。",
-            "专业人士{professional}分析称：\"{insight}\"他补充说{additional_info}。{organization}表示将{decision}，并{promise}。{witness_name}激动地说：\"{quote}\"认为这是重大突破。{expert_name}教授认为，这一发现{reason}，值得{consensus}。{platform}上相关讨论获得{engagement}。",
-            "消息在{platform}上获得{engagement}，引发{reaction}。{authority}决定{timeframe}{response}，给出{result}。{expert_name}教授表示：\"{quote}\"这证明了{insight}。{professional}补充道{additional_info}。{organization}承诺将{decision}，并{promise}，让更多人了解这一重要发现。"
+            "据{source}报道，这一考古发现震惊了{group}。考古队长{expert_name}教授表示：\"{quote}\" 这证明了{insight}。专业人士{professional}分析称，这一发现{reason}，{additional_info}。{organization}表示将{decision}，并{promise}。消息在{platform}上获得{engagement}，引发{reaction}。{authority}决定{timeframe}组织更深入的研究。",
+            "专业人士{professional}分析称：\"{insight}\"，他补充说{additional_info}。{organization}表示将{decision}，并{promise}。{witness_name}激动地说：\"{quote}\"，认为这是重大突破。{expert_name}教授认为，这一发现{reason}，值得{consensus}。{platform}上相关讨论获得{engagement}。",
+            "消息在{platform}上获得{engagement}，引发{reaction}。{authority}决定{timeframe}{response}，给出{result}。{expert_name}教授表示：\"{quote}\" 这证明了{insight}。{professional}补充道{additional_info}。{organization}承诺将{decision}，并{promise}，让更多人了解这一重要发现。"
         ],
         // 自然类
         nature: [
-            "据{source}报道，这一罕见现象吸引了{crowd}市民围观。{witness_name}惊叹道：\"{quote}\"大家纷纷{action}。{expert_name}教授解释说，这种现象{frequency}出现，{reason}。{organization}表示：\"{statement}\"并提醒市民{suggestion}。相关视频在{platform}上获得{engagement}，引发{reaction}。{authority}表示将{decision}。",
-            "{expert_name}教授解释说，这种现象{frequency}出现，{reason}。{organization}表示：\"{statement}\"并提醒市民{suggestion}。{witness_name}描述：\"{quote}\"现场{crowd}人{action}。{platform}上相关话题获得{engagement}。{authority}表示已经{response}，将{timeframe}公布{result}，并{promise}。",
-            "相关视频在{platform}上获得{engagement}。{authority}表示已经{response}，将{timeframe}公布{result}。{expert_name}教授认为，这种现象{reason}，表示{insight}。{witness_name}惊叹：\"{quote}\"{organization}提醒：\"{statement}\"建议市民{suggestion}。{professional}补充说{additional_info}。"
+            "据{source}报道，这一罕见现象吸引了{crowd}市民围观。{witness_name}惊叹道：\"{quote}\" 大家纷纷{action}。{expert_name}教授解释说，这种现象{frequency}出现，{reason}。{organization}表示：\"{statement}\" 并提醒市民{suggestion}。相关视频在{platform}上获得{engagement}，引发{reaction}。{authority}表示将{decision}。",
+            "{expert_name}教授解释说，这种现象{frequency}出现，{reason}。{organization}表示：\"{statement}\" 并提醒市民{suggestion}。{witness_name}描述：\"{quote}\" 现场{crowd}人{action}。{platform}上相关话题获得{engagement}。{authority}表示已经{response}，将{timeframe}公布{result}，并{promise}。",
+            "相关视频在{platform}上获得{engagement}。{authority}表示已经{response}，将{timeframe}公布{result}。{expert_name}教授认为，这种现象{reason}，表示{insight}。{witness_name}惊叹：\"{quote}\" {organization}提醒：\"{statement}\" 建议市民{suggestion}。{professional}补充说{additional_info}。"
         ],
         // 成就类
         achievement: [
-            "据{source}报道，这一成就获得了{group}的高度认可。获奖者{witness_name}谦虚地表示：\"{quote}\"{expert_name}教授评价道，这一成果{reason}，体现了{consensus}。{organization}表示：\"{statement}\"并决定{decision}。消息在{platform}上引发{reaction}，获得{engagement}。{netizen_name}评论：\"{comment}\"大家纷纷表示祝贺。",
-            "{expert_name}教授评价道，这一成果{reason}，体现了{consensus}。{organization}表示：\"{statement}\"并决定{decision}。{witness_name}感慨地说：\"{quote}\"表示这是团队努力的结果。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示将{suggestion}，让更多人受到激励。",
-            "消息在{platform}上引发{reaction}，获得{engagement}。网友{netizen_name}评论：\"{comment}\"大家纷纷表示祝贺。{witness_name}表示：\"{quote}\"{expert_name}教授认为，这一成就{reason}，具有{consensus}。{organization}承诺将{decision}，并{promise}，推动相关领域发展。"
+            "据{source}报道，这一成就获得了{group}的高度认可。获奖者{witness_name}谦虚地表示：\"{quote}\" {expert_name}教授评价道，这一成果{reason}，体现了{consensus}。{organization}表示：\"{statement}\" 并决定{decision}。消息在{platform}上引发{reaction}，获得{engagement}。{netizen_name}评论：\"{comment}\"，大家纷纷表示祝贺。",
+            "{expert_name}教授评价道，这一成果{reason}，体现了{consensus}。{organization}表示：\"{statement}\" 并决定{decision}。{witness_name}感慨地说：\"{quote}\"，表示这是团队努力的结果。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示将{suggestion}，让更多人受到激励。",
+            "消息在{platform}上引发{reaction}，获得{engagement}。网友{netizen_name}评论：\"{comment}\"，大家纷纷表示祝贺。{witness_name}表示：\"{quote}\" {expert_name}教授认为，这一成就{reason}，具有{consensus}。{organization}承诺将{decision}，并{promise}，推动相关领域发展。"
         ],
         // 美食类
         food: [
-            "据{source}报道，这一发现引起了{group}的关注。尝试者{witness_name}表示：\"{quote}\"现场{crowd}围观者{action}。{expert_name}教授提醒，这种搭配{frequency}出现，{reason}。他建议{suggestion}，以免{consequence}。相关话题在{platform}上获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出更详细的研究报告。",
-            "{expert_name}教授提醒，这种搭配{frequency}出现，{reason}。他建议{suggestion}，以免{consequence}。{witness_name}分享经验：\"{quote}\"表示效果明显。{platform}上相关话题获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出{result}。{netizen_name}评论：\"{comment}\"",
-            "相关话题在{platform}上获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出{result}。{expert_name}教授提醒，虽然{frequency}有此现象，但{reason}，需要{suggestion}。{witness_name}表示：\"{quote}\"{authority}承诺将{promise}，确保食品安全。"
+            "据{source}报道，这一发现引起了{group}的关注。尝试者{witness_name}表示：\"{quote}\" 现场{crowd}围观者{action}。{expert_name}教授提醒，这种搭配{frequency}出现，{reason}。他建议{suggestion}，以免{consequence}。相关话题在{platform}上获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出更详细的研究报告。",
+            "{expert_name}教授提醒，这种搭配{frequency}出现，{reason}。他建议{suggestion}，以免{consequence}。{witness_name}分享经验：\"{quote}\"，表示效果明显。{platform}上相关话题获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出{result}。{netizen_name}评论：\"{comment}\"",
+            "相关话题在{platform}上获得{engagement}，引发{reaction}。{organization}表示将{decision}，并{timeframe}给出{result}。{expert_name}教授提醒，虽然{frequency}有此现象，但{reason}，需要{suggestion}。{witness_name}表示：\"{quote}\" {authority}承诺将{promise}，确保食品安全。"
         ],
         // 工作类
         work: [
-            "据{source}消息，这一方法在职场引发关注。实践者{witness_name}分享经验：\"{quote}\"同事们纷纷{action}。{expert_name}分析认为，这种做法{reason}，值得{suggestion}。{organization}表示：\"{statement}\"并决定{decision}。该话题在{platform}上获得{engagement}，引发{reaction}。{netizen_name}评论：\"{comment}\"引起广泛共鸣。",
-            "{expert_name}分析认为，这种做法{reason}，值得{suggestion}。{organization}表示：\"{statement}\"并决定{decision}。{witness_name}表示：\"{quote}\"认为这改变了工作方式。{platform}上相关讨论获得{engagement}，引发{reaction}。{authority}表示将{timeframe}{response}，给出{result}。",
-            "该话题在{platform}上获得{engagement}，引发{reaction}。网友{netizen_name}评论：\"{comment}\"引起广泛共鸣。{witness_name}分享：\"{quote}\"同事们纷纷{action}。{expert_name}认为，这种方法{reason}，体现了{consensus}。{organization}承诺将{decision}，并{promise}，推动职场文化改善。"
+            "据{source}消息，这一方法在职场引发关注。实践者{witness_name}分享经验：\"{quote}\" 同事们纷纷{action}。{expert_name}分析认为，这种做法{reason}，值得{suggestion}。{organization}表示：\"{statement}\" 并决定{decision}。该话题在{platform}上获得{engagement}，引发{reaction}。{netizen_name}评论：\"{comment}\"，引起广泛共鸣。",
+            "{expert_name}分析认为，这种做法{reason}，值得{suggestion}。{organization}表示：\"{statement}\" 并决定{decision}。{witness_name}表示：\"{quote}\"，认为这改变了工作方式。{platform}上相关讨论获得{engagement}，引发{reaction}。{authority}表示将{timeframe}{response}，给出{result}。",
+            "该话题在{platform}上获得{engagement}，引发{reaction}。网友{netizen_name}评论：\"{comment}\"，引起广泛共鸣。{witness_name}分享：\"{quote}\" 同事们纷纷{action}。{expert_name}认为，这种方法{reason}，体现了{consensus}。{organization}承诺将{decision}，并{promise}，推动职场文化改善。"
         ],
         // 节日类
         festival: [
-            "据{source}报道，这一活动吸引了{crowd}参与者。{witness_name}开心地说：\"{quote}\"现场气氛{action}。{organization}表示：\"{statement}\"活动获得{reaction}。参与者在{platform}上分享体验，获得{engagement}。{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。",
-            "{organization}表示：\"{statement}\"活动获得{reaction}。参与者在{platform}上分享体验，获得{engagement}。{witness_name}激动地说：\"{quote}\"现场{crowd}人{action}，气氛热烈。{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。",
-            "{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。{witness_name}分享：\"{quote}\"参与者在{platform}上分享体验，获得{engagement}，引发{reaction}。{organization}承诺：\"{statement}\"并表示将{timeframe}举办更多类似活动。"
+            "据{source}报道，这一活动吸引了{crowd}参与者。{witness_name}开心地说：\"{quote}\" 现场气氛{action}。{organization}表示：\"{statement}\" 活动获得{reaction}。参与者在{platform}上分享体验，获得{engagement}。{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。",
+            "{organization}表示：\"{statement}\" 活动获得{reaction}。参与者在{platform}上分享体验，获得{engagement}。{witness_name}激动地说：\"{quote}\" 现场{crowd}人{action}，气氛热烈。{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。",
+            "{expert_name}评价称，这种活动{reason}，体现了{consensus}。{authority}表示将{decision}，让活动{promise}。{witness_name}分享：\"{quote}\" 参与者在{platform}上分享体验，获得{engagement}，引发{reaction}。{organization}承诺：\"{statement}\" 并表示将{timeframe}举办更多类似活动。"
         ],
         // 天气类
         weather: [
-            "据{source}报道，这一天气现象引发{group}关注。市民{witness_name}惊呼：\"{quote}\"大家纷纷{action}。{expert_name}教授解释，这种天气{frequency}出现，{reason}。{organization}提醒：\"{statement}\"建议市民{suggestion}。相关话题在{platform}上获得{engagement}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}。",
-            "{expert_name}教授解释，这种天气{frequency}出现，{reason}。{organization}提醒：\"{statement}\"建议市民{suggestion}。{witness_name}描述：\"{quote}\"现场{crowd}市民{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}确保安全。",
-            "相关话题在{platform}上获得{engagement}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}。{expert_name}教授认为，这种天气{reason}，表示{insight}。{witness_name}惊叹：\"{quote}\"{organization}提醒市民{suggestion}，做好应对准备。{professional}补充说{additional_info}。"
+            "据{source}报道，这一天气现象引发{group}关注。市民{witness_name}惊呼：\"{quote}\" 大家纷纷{action}。{expert_name}教授解释，这种天气{frequency}出现，{reason}。{organization}提醒：\"{statement}\" 建议市民{suggestion}。相关话题在{platform}上获得{engagement}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}。",
+            "{expert_name}教授解释，这种天气{frequency}出现，{reason}。{organization}提醒：\"{statement}\" 建议市民{suggestion}。{witness_name}描述：\"{quote}\" 现场{crowd}市民{action}。{platform}上相关话题获得{engagement}，引发{reaction}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}确保安全。",
+            "相关话题在{platform}上获得{engagement}。{authority}表示已{response}，将{timeframe}发布{result}，并{promise}。{expert_name}教授认为，这种天气{reason}，表示{insight}。{witness_name}惊叹：\"{quote}\" {organization}提醒市民{suggestion}，做好应对准备。{professional}补充说{additional_info}。"
         ]
     };
 
