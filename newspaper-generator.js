@@ -76,12 +76,12 @@ const database = {
     celebrity: ['某知名博主', '神秘富豪', '网红大V', '流量明星', '科技大佬', '投资教父', '地产大亨', '电商巨头'],
     fan_reaction: ['集体沉默', '泪流满面', '表示支持', '纷纷效仿', '开启疯狂模式', '守株待兔', '已经开始准备'],
 
-    // 科技类
+    // 科技类（已废弃，改用配对数据）
     technology: ['读心术耳机', '隐形眼镜电脑', '意念控制器', '时光倒流器', '瞬移装置', '记忆编辑器', '梦境播放器', '反重力鞋'],
     function: ['瞬间学会任何技能', '读懂动物语言', '控制天气', '隐身', '穿墙', '飞行', '预知未来', '永远不饿'],
     product: ['AI男/女朋友', '自动工作机器人', '一键暴富按钮', '永生胶囊', '快乐药丸', '记忆U盘', '梦境录像机', '时间暂停器'],
 
-    // 历史类
+    // 历史类（已废弃，改用配对数据）
     ancient_item: ['5000年前的外卖', '古代WiFi路由器', '恐龙化石手机', '原始人的电脑', '先秦时期的电动车', '唐朝的咖啡机', '古埃及的VR眼镜'],
     ancient_skill: ['点外卖', '打游戏', '刷短视频', '网购', '发朋友圈', '直播', '编程', '炒股'],
 
@@ -92,7 +92,7 @@ const database = {
     invention: ['永动机', '反重力装置', '时光机', '万能翻译器', '意念遥控器', '隐身衣', '瞬移门', '记忆面包'],
     prize_type: ['和平', '文学', '物理学', '化学', '生理学', '经济学', '搞笑', '摸鱼'],
 
-    // 技能类
+    // 技能类（已废弃，改用配对数据）
     skill: ['用手机点外卖', '打王者荣耀', '自拍', '直播', '写代码', '做PPT', '开车', '炒股'],
 
     // 美食类
@@ -117,6 +117,45 @@ const database = {
     condition: ['不用上班', '每天睡觉', '只需打卡', '在家躺平', '每天摸鱼', '只发朋友圈', '刷短视频', '打游戏']
 };
 
+// 配对数据（确保逻辑对应关系）
+const pairedData = {
+    // 古代物品与技能的对应关系
+    ancientPairs: [
+        { item: '5000年前的外卖单', skill: '点外卖' },
+        { item: '古代WiFi路由器', skill: '刷短视频' },
+        { item: '恐龙化石手机', skill: '打游戏' },
+        { item: '原始人的电脑', skill: '编程' },
+        { item: '商朝的智能手表', skill: '发朋友圈' },
+        { item: '秦朝的直播设备', skill: '直播' },
+        { item: '汉朝的股票交易所', skill: '炒股' },
+        { item: '唐朝的网购平台', skill: '网购' }
+    ],
+
+    // 科技产品与功能的对应关系
+    technologyPairs: [
+        { tech: '读心术耳机', func: '读懂动物语言' },
+        { tech: '隐形眼镜电脑', func: '预知未来' },
+        { tech: '意念控制器', func: '控制天气' },
+        { tech: '记忆编辑器', func: '瞬间学会任何技能' },
+        { tech: '梦境播放器', func: '穿墙' },
+        { tech: '反重力鞋', func: '飞行' },
+        { tech: '透明斗篷', func: '隐身' },
+        { tech: '能量转换器', func: '永远不饿' }
+    ],
+
+    // 动物与技能的对应关系
+    animalSkillPairs: [
+        { animal: '猫咪大军', skill: '自拍' },
+        { animal: '一群鸽子', skill: '用手机点外卖' },
+        { animal: '流浪狗联盟', skill: '直播' },
+        { animal: '蚂蚁军团', skill: '做PPT' },
+        { animal: '野生锦鲤', skill: '炒股' },
+        { animal: '神秘乌鸦', skill: '写代码' },
+        { animal: '变异仓鼠', skill: '开车' },
+        { animal: '会飞的鱼', skill: '打王者荣耀' }
+    ]
+};
+
 // 随机选择函数
 function randomChoice(array) {
     return array[Math.floor(Math.random() * array.length)];
@@ -125,6 +164,35 @@ function randomChoice(array) {
 // 填充模板，并记录填充的值
 function fillTemplate(template, recordValues = false) {
     const filledValues = {};
+
+    // 检查是否包含需要配对的变量
+    const hasAncient = template.includes('{ancient_item}') && template.includes('{ancient_skill}');
+    const hasTech = template.includes('{technology}') && template.includes('{function}');
+    const hasAnimalSkill = template.includes('{animal}') && template.includes('{skill}');
+
+    // 如果有配对需求，先填充配对数据
+    if (hasAncient) {
+        const pair = randomChoice(pairedData.ancientPairs);
+        filledValues['ancient_item'] = pair.item;
+        filledValues['ancient_skill'] = pair.skill;
+        template = template.replace('{ancient_item}', pair.item).replace('{ancient_skill}', pair.skill);
+    }
+
+    if (hasTech) {
+        const pair = randomChoice(pairedData.technologyPairs);
+        filledValues['technology'] = pair.tech;
+        filledValues['function'] = pair.func;
+        template = template.replace('{technology}', pair.tech).replace('{function}', pair.func);
+    }
+
+    if (hasAnimalSkill) {
+        const pair = randomChoice(pairedData.animalSkillPairs);
+        filledValues['animal'] = pair.animal;
+        filledValues['skill'] = pair.skill;
+        template = template.replace('{animal}', pair.animal).replace('{skill}', pair.skill);
+    }
+
+    // 填充其他非配对变量
     const result = template.replace(/\{(\w+)\}/g, (match, key) => {
         if (database[key]) {
             const value = randomChoice(database[key]);
